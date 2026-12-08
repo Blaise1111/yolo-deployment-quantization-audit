@@ -48,9 +48,3 @@ The [prepublication validation record](audit_outputs/prepublish_validation.json)
 - **Measured locally** · An attested 640 px timing check on CPU and CUDA, with both backend orders.
 - **Offline recomputation** · Full historical pairing, held-out calibration and post-NMS operating metrics. The historical p95 values and public summary checks remain reproducible from the recorded inputs.
 - **Unverified** · Capture-bound provenance for old timing, kernel-specific causation, a new full prediction run and external-device generalization. The originally saved inputs were sufficient for these offline questions.
-
-## Application evidence copy for review
-
-I audited YOLO11n on public COCO data by pairing timing samples and separating fixed-cohort confidence calibration from post-NMS threshold choice. At 640 px the historical CPU p95 was 70.65 ms for FP32 and 112.59 ms for QDQ, and small checks on the same laptop reproduced the direction in both execution orders. For the same saved INT8 detection cohort, temperature scaling decreased ECE from 14.80% to 13.86%. Reapplying 0.25 after calibration retained the same 21,722 post-NMS boxes as applying approximately 0.3020835 to the original scores, reproducing the precision and recall change. [Timing comparison](audit_outputs/yolo/latency_paired_summary.csv) · [Threshold comparison](audit_outputs/yolo_threshold_equivalence/calibration_rethresholded.csv)
-
-Publication link pending local review.
